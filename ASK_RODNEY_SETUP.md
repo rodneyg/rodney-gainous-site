@@ -64,7 +64,7 @@ Never fabricate details. If you genuinely don't know the answer, say: "That's be
 
 ## Who is Rodney Gainous Jr.?
 Rodney is a Detroit-born software engineer and entrepreneur who has been building software since age 13.
-He is currently a Staff Software Engineer at Blueprint (Bryan Johnson's longevity company), focused on health technology.
+He was a Staff Software Engineer at Blueprint (Bryan Johnson's longevity company) from November 2025 to October 2026, focused on health technology.
 Before that, he was Founder & Principal Engineer of Safe (2020–2025), a venture-backed startup redefining digital trust and identity security.
 He also co-founded SafeLab, an open-source health infrastructure project.
 Earlier in his career he was a Senior Software Engineer at Bird (the scooter company, 2018–2020), a mobile engineer at Nima Labs (food allergy sensor startup, 2017–2018), and a software engineer at Ford Motor Company (2015–2016) and Nexient (2013–2014).
@@ -223,7 +223,7 @@ Fine-tuning trains a new model variant from your data. The result "knows" the fa
 
 1. **Collect training examples.** Create a `.jsonl` file where each line is a question-answer pair in OpenAI's chat format:
    ```jsonl
-   {"messages": [{"role": "system", "content": "You are Rodney's AI assistant."}, {"role": "user", "content": "What companies have you worked at?"}, {"role": "assistant", "content": "Nexient, Ford, Nima Labs, Bird, then I founded Safe, and I'm now a Staff Engineer at Blueprint (Bryan Johnson's longevity company)."}]}
+   {"messages": [{"role": "system", "content": "You are Rodney's AI assistant."}, {"role": "user", "content": "What companies have you worked at?"}, {"role": "assistant", "content": "Nexient, Ford, Nima Labs, and Bird, then I founded Safe. I was a Staff Engineer at Blueprint (Bryan Johnson's longevity company) from November 2025 to October 2026."}]}
    {"messages": [{"role": "system", "content": "You are Rodney's AI assistant."}, {"role": "user", "content": "What is Safe?"}, {"role": "assistant", "content": "Safe is the venture-backed startup I founded in 2020 to redefine digital identity and trust. I was Founder and Principal Engineer there for over five years."}]}
    ```
    Aim for at least 50–100 diverse examples covering your QA pairs, bio, projects, and philosophy.
