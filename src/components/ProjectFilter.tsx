@@ -54,6 +54,7 @@ const ProjectFilter: React.FC<ProjectFilterProps> = ({
       <div className="relative mb-6">
         <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
+          aria-label="Search projects"
           placeholder="Search projects by name, description, or technology..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
