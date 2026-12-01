@@ -2,9 +2,12 @@
 
 This history records visitor-facing changes from merged pull requests. Dates use Eastern time. Earlier entries describe what changed at the time, including features that have since been removed.
 
-## 2026-11-29
+## 2026-11-30
 
 - Added an accessible name to the Projects search field for screen-reader users. ([#77](https://github.com/rodneyg/rodney-gainous-site/pull/77))
+- Removed an outdated résumé PDF from the public site. ([#79](https://github.com/rodneyg/rodney-gainous-site/pull/79))
+
+## 2026-11-29
 
 - Updated the work history to show the Blueprint role ending in October 2026. ([#73](https://github.com/rodneyg/rodney-gainous-site/pull/73))
 
