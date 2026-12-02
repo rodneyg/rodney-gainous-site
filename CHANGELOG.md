@@ -2,6 +2,10 @@
 
 This history records visitor-facing changes from merged pull requests. Dates use Eastern time. Earlier entries describe what changed at the time, including features that have since been removed.
 
+## 2026-12-02
+
+- Fixed a blank page when the homepage address ended in a malformed section name such as `#%`, and made the Shorts API reject built-in property names such as `constructor` as invalid channels. ([#82](https://github.com/rodneyg/rodney-gainous-site/pull/82))
+
 ## 2026-11-30
 
 - Added an accessible name to the Projects search field for screen-reader users. ([#77](https://github.com/rodneyg/rodney-gainous-site/pull/77))

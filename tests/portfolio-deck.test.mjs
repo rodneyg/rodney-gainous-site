@@ -121,6 +121,18 @@ test('overflow scrolls vertically without advancing the deck, and section links 
   });
 });
 
+test('malformed hashes leave the portfolio on its first slide', async () => {
+  for (const hash of ['#%', '#%E0%A4%A']) {
+    await onPage({ viewport: { width: 1280, height: 900 } }, async (page) => {
+      const errors = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.goto(`${url}/${hash}`);
+      await expectSlide(page, 0);
+      assert.deepEqual(errors, []);
+    });
+  }
+});
+
 test('direct section hashes select their containing slide during startup', async () => {
   await onPage({ viewport: { width: 1280, height: 720 } }, async (page) => {
     await page.goto(`${url}/#projects`, { waitUntil: 'networkidle' });
