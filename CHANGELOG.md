@@ -13,6 +13,9 @@ This history records visitor-facing changes from merged pull requests. Dates use
 
 ## 2026-11-27
 
+- Fixed links to a section of the homepage (for example `#projects`) so they open the right slide, including when the address changes after the page has loaded. ([#71](https://github.com/rodneyg/rodney-gainous-site/pull/71))
+- Changed the Ask Rodney slide to say it gives curated answers instead of calling it an AI assistant, and made question matching use whole words. ([#69](https://github.com/rodneyg/rodney-gainous-site/pull/69))
+- Removed the footer note that listed technologies and deploy steps the site does not use. ([#68](https://github.com/rodneyg/rodney-gainous-site/pull/68))
 - Removed the draft wording from the Safe privacy policy page so it matches the in-repo policy and states the App Store privacy label is Data Not Collected.
 
 ## 2026-11-26
