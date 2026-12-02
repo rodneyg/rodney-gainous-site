@@ -322,8 +322,11 @@ test('Ask Rodney is reachable in the deck and answers without advancing the slid
     await showcase.getByText(/AI safety simulations, bias detection systems/).waitFor();
     await showcase.getByRole('button', { name: "What's your best work?" }).waitFor({ timeout: 20_000 });
 
-    const input = showcase.getByPlaceholder('Ask anything…');
+    const input = showcase.getByRole('textbox', { name: 'Ask a question' });
+    assert.equal(await input.getAttribute('placeholder'), 'Ask anything…');
     const send = showcase.getByRole('button', { name: 'Send' });
+    const sendBox = await send.boundingBox();
+    assert.ok(sendBox.width >= 44 && sendBox.height >= 44, 'Send button meets the 44px touch target');
     await input.fill('   ');
     assert.equal(await send.isDisabled(), true);
     await input.press('Enter');
