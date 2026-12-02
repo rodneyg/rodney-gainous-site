@@ -53,7 +53,13 @@ const Index = () => {
 
     const navigateToHash = () => {
       if (!window.location.hash) return;
-      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      let id = window.location.hash.slice(1);
+      try {
+        id = decodeURIComponent(id);
+      } catch {
+        // A malformed escape such as "#%" throws; fall back to the raw hash.
+      }
+      const target = document.getElementById(id);
       const targetSlide = target?.closest<HTMLElement>('.portfolio-slide');
       const targetIndex = targetSlide ? Array.from(deck.children).indexOf(targetSlide) : -1;
       if (targetIndex >= 0) {

@@ -7,7 +7,8 @@ const channels = {
 
 export default async function handler(request, response) {
   const channel = request.query.channel;
-  const channelUrl = channels[channel];
+  // Own keys only, so inherited names such as "constructor" are rejected.
+  const channelUrl = Object.hasOwn(channels, channel) ? channels[channel] : undefined;
 
   if (!channelUrl) {
     response.status(400).json({ error: 'Invalid channel. Use personal or podcast.' });
