@@ -368,13 +368,14 @@ const AIEngineerShowcase = () => {
                 onChange={e => setInputValue(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && sendQuestion(inputValue)}
                 placeholder="Ask anything…"
+                aria-label="Ask a question"
                 disabled={isStreaming}
                 className="flex-1 text-sm bg-transparent border-0 focus:outline-none placeholder:text-muted-foreground/40 disabled:opacity-50"
               />
               <button
                 onClick={() => sendQuestion(inputValue)}
                 disabled={!inputValue.trim() || isStreaming}
-                className="w-8 h-8 flex items-center justify-center rounded-full bg-primary text-primary-foreground disabled:opacity-30 hover:bg-primary/90 transition-all shrink-0"
+                className="w-11 h-11 flex items-center justify-center rounded-full bg-primary text-primary-foreground disabled:opacity-30 hover:bg-primary/90 transition-all shrink-0"
                 aria-label="Send"
               >
                 <Send className="h-3.5 w-3.5" />
