@@ -16,6 +16,10 @@ This history records visitor-facing changes from merged pull requests. Dates use
 
 - Updated the work history to show the Blueprint role ending in October 2026. ([#73](https://github.com/rodneyg/rodney-gainous-site/pull/73))
 
+## 2026-11-25
+
+- Fixed the production build by loading the Tailwind animation plugin through an ES module import. ([#58](https://github.com/rodneyg/rodney-gainous-site/pull/58))
+
 ## 2026-11-27
 
 - Fixed links to a section of the homepage (for example `#projects`) so they open the right slide, including when the address changes after the page has loaded. ([#71](https://github.com/rodneyg/rodney-gainous-site/pull/71))
