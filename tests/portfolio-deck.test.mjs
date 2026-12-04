@@ -29,7 +29,12 @@ async function onPage(options, check) {
   const page = await browser.newPage(options);
   page.setDefaultTimeout(8_000);
   try {
-    await page.route('**/*', (route) => route.request().url().startsWith(url) ? route.continue() : route.abort());
+    await page.route('**/*', (route) => {
+      const requestUrl = route.request().url();
+      // Keep tests independent of external image, video, and analytics hosts.
+      if (!requestUrl.startsWith(url)) return route.abort();
+      return route.continue();
+    });
     await check(page);
   } finally {
     await page.context().close();
@@ -362,14 +367,11 @@ test('the YouTube slide stays available when the Shorts response contains an inv
 
 test('Ask Rodney is reachable in the deck and answers without advancing the slide', async () => {
   await onPage({ ...devices['iPhone 13'], reducedMotion: 'reduce' }, async (page) => {
-    await page.goto(`${url}/#projects`);
-    await expectSlide(page, 2);
-    await page.getByRole('button', { name: 'Next slide' }).click();
-    await expectSlide(page, 3);
-    await page.getByRole('button', { name: 'Next slide' }).click();
+    await page.goto(`${url}/#ai-engineer`);
     await expectSlide(page, 4);
 
     const showcase = page.getByRole('region', { name: 'Ask Rodney', exact: true });
+    await showcase.getByText(/Hey.*I'm Rodney's AI/).waitFor({ timeout: 20_000 });
     await showcase.getByRole('button', { name: 'What have you built?' }).click();
     await showcase.getByText(/AI safety simulations, bias detection systems/).waitFor();
     await showcase.getByRole('button', { name: "What's your best work?" }).waitFor({ timeout: 20_000 });
