@@ -132,7 +132,22 @@ const Index = () => {
       <Header />
       <main ref={deckRef} className="portfolio-deck" aria-label="Portfolio slides">
         {slides.map(({ title, content }, index) => (
-          <div key={title} className="portfolio-slide" role="region" aria-label={title} tabIndex={0}>
+          <div
+            key={title}
+            className="portfolio-slide"
+            role="region"
+            aria-label={title}
+            tabIndex={0}
+            onFocus={() => {
+              const deck = deckRef.current;
+              if (!deck) return;
+              const left = index * deck.clientWidth;
+              if (Math.abs(deck.scrollLeft - left) >= 1) {
+                deck.scrollTo({ left, behavior: 'instant' });
+              }
+              setActiveSlide(index);
+            }}
+          >
             {typeof content === 'function' ? content(activeSlide === index) : content}
           </div>
         ))}
