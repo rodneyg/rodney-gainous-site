@@ -2,6 +2,10 @@
 
 This history records visitor-facing changes from merged pull requests. Dates use Eastern time. Earlier entries describe what changed at the time, including features that have since been removed.
 
+## 2026-12-04
+
+- Fixed keyboard focus across portfolio slides so the focused slide moves into view and the slide counter updates. ([#86](https://github.com/rodneyg/rodney-gainous-site/pull/86))
+
 ## 2026-12-02
 
 - Gave the Ask Rodney question field an accessible name for screen-reader users and made the Send button a 44px touch target on mobile. ([#83](https://github.com/rodneyg/rodney-gainous-site/pull/83))
