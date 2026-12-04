@@ -145,6 +145,36 @@ test('direct section hashes select their containing slide during startup', async
   });
 });
 
+test('tab focus moves the deck to the newly focused slide after project filters empty the current slide', async () => {
+  await onPage({ viewport: { width: 390, height: 844 } }, async (page) => {
+    await page.goto(`${url}/#projects`);
+    await expectSlide(page, 2);
+
+    const projects = page.locator('.portfolio-slide[aria-label="Projects"]');
+    await page.getByRole('textbox', { name: 'Search projects' }).fill('no-project-should-match');
+    await page.getByText('No projects found').waitFor();
+    await page.keyboard.press('Escape');
+    await projects.focus();
+
+    for (let index = 0; index < 7; index += 1) await page.keyboard.press('Tab');
+
+    const research = page.locator('.portfolio-slide[aria-label="AI Research"]');
+    const focusState = await research.evaluate((slide) => {
+      const rect = slide.getBoundingClientRect();
+      return {
+        focused: document.activeElement === slide,
+        status: document.querySelector('.portfolio-controls [aria-live]').textContent,
+        scrollLeft: document.querySelector('.portfolio-deck').scrollLeft,
+        rect: [Math.round(rect.left), Math.round(rect.right)],
+      };
+    });
+    assert.equal(focusState.focused, true);
+    assert.equal(focusState.status, '4 / 13 · AI Research');
+    assert.equal(focusState.scrollLeft, 3 * 390);
+    assert.deepEqual(focusState.rect, [0, 390]);
+  });
+});
+
 test('mobile swipes and menu links navigate the same deck', async () => {
   await onPage({ ...devices['iPhone 13'], reducedMotion: 'reduce' }, async (page) => {
     await page.goto(url);
