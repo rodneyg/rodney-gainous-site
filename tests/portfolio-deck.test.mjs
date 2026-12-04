@@ -103,7 +103,12 @@ test('overflow scrolls vertically without advancing the deck, and section links 
     await page.waitForFunction(() => document.querySelector('#projects').parentElement.scrollTop > 0);
     await expectSlide(page, 2);
 
-    await projects.evaluate((element) => element.scrollTo({ top: element.scrollHeight, behavior: 'instant' }));
+    await projects.evaluate(async (element) => {
+      const images = [...element.querySelectorAll('img')];
+      images.forEach((image) => { image.loading = 'eager'; });
+      await Promise.all(images.map((image) => image.decode().catch(() => {})));
+      element.scrollTo({ top: element.scrollHeight, behavior: 'instant' });
+    });
     await page.waitForFunction(() => {
       const element = document.querySelector('.portfolio-slide[aria-label="Projects"]');
       return Math.abs(element.scrollHeight - element.clientHeight - element.scrollTop) <= 1;
@@ -207,6 +212,9 @@ test('mobile swipes and menu links navigate the same deck', async () => {
     await trigger.focus();
     await page.keyboard.press('Enter');
     const dialog = page.getByRole('dialog', { name: 'Navigation' });
+    await dialog.evaluate(async (element) => {
+      await Promise.all(element.getAnimations().map((animation) => animation.finished.catch(() => {})));
+    });
     const close = dialog.getByRole('button', { name: 'Close', exact: true });
     const closeTarget = await close.boundingBox();
     assert.ok(closeTarget && closeTarget.width >= 44 && closeTarget.height >= 44);
