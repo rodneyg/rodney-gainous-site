@@ -103,7 +103,11 @@ test('overflow scrolls vertically without advancing the deck, and section links 
     await page.waitForFunction(() => document.querySelector('#projects').parentElement.scrollTop > 0);
     await expectSlide(page, 2);
 
-    await projects.evaluate((element) => { element.scrollTop = element.scrollHeight; });
+    await projects.evaluate((element) => element.scrollTo({ top: element.scrollHeight, behavior: 'instant' }));
+    await page.waitForFunction(() => {
+      const element = document.querySelector('.portfolio-slide[aria-label="Projects"]');
+      return Math.abs(element.scrollHeight - element.clientHeight - element.scrollTop) <= 1;
+    });
     assert.ok(await projects.evaluate((element) =>
       Math.abs(element.scrollHeight - element.clientHeight - element.scrollTop) <= 1,
     ));
@@ -172,6 +176,16 @@ test('tab focus moves the deck to the newly focused slide after project filters 
     assert.equal(focusState.status, '4 / 13 · AI Research');
     assert.equal(focusState.scrollLeft, 3 * 390);
     assert.deepEqual(focusState.rect, [0, 390]);
+  });
+});
+
+test('Ask Rodney question input meets the mobile touch target minimum', async () => {
+  await onPage({ viewport: { width: 390, height: 844 } }, async (page) => {
+    await page.goto(`${url}/#ai-engineer`);
+    await expectSlide(page, 4);
+
+    const input = await page.getByRole('textbox', { name: 'Ask a question' }).boundingBox();
+    assert.ok(input && input.height >= 24, `expected a touch target at least 24px high, received ${input?.height}px`);
   });
 });
 
