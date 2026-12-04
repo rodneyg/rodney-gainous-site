@@ -370,7 +370,7 @@ const AIEngineerShowcase = () => {
                 placeholder="Ask anything…"
                 aria-label="Ask a question"
                 disabled={isStreaming}
-                className="flex-1 text-sm bg-transparent border-0 focus:outline-none placeholder:text-muted-foreground/40 disabled:opacity-50"
+                className="flex-1 min-h-11 text-sm bg-transparent border-0 focus:outline-none placeholder:text-muted-foreground/40 disabled:opacity-50"
               />
               <button
                 onClick={() => sendQuestion(inputValue)}
