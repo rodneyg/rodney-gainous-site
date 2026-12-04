@@ -4,6 +4,7 @@ This history records visitor-facing changes from merged pull requests. Dates use
 
 ## 2026-12-04
 
+- Increased the Ask Rodney question field to a 44px touch target on mobile. ([#87](https://github.com/rodneyg/rodney-gainous-site/pull/87))
 - Fixed keyboard focus across portfolio slides so the focused slide moves into view and the slide counter updates. ([#86](https://github.com/rodneyg/rodney-gainous-site/pull/86))
 
 ## 2026-12-02
