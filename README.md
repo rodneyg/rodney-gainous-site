@@ -27,7 +27,7 @@ The [static mirror](https://rodneyg.github.io/rodney-gainous-site/) deploys from
 
 ## Static pages
 
-Plain HTML pages in `public/` are served as they are, with no React. They include the Safe privacy and support pages at `/safe/privacy` and `/safe/support`, and the text message program pages for Gainous Media and Tech Group at `/sms/privacy` and `/sms/terms`.
+Plain HTML pages in `public/` are served as they are, with no React. They include the Safe privacy and support pages at `/safe/privacy` and `/safe/support`, and the text message program pages for Gainous Media and Tech Group at `/sms`, `/sms/privacy`, and `/sms/terms`.
 
 ## Stack
 
@@ -44,6 +44,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-05 feat(sms): add a public text message opt-in page
 - 2026-12-04 feat(sms): add text message privacy and terms pages
 - 2026-12-04 ci(pr-standard): adopt the shared PR standard and README blocks
 <!-- WHATS-NEW:END -->

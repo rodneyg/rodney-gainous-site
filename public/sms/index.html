@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up for Rodney Gainous Jr Texts</title>
+  <style>
+    body {
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+      max-width: 40rem;
+      font: 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #111;
+      background: #fff;
+    }
+    h1 { font-size: 1.8rem; line-height: 1.25; }
+    h2 { font-size: 1.2rem; margin-top: 2rem; }
+    p, li { margin: 0.8rem 0; }
+    label { display: block; margin: 0.8rem 0 0.3rem; font-weight: 600; }
+    input[type="tel"], input[type="text"] {
+      width: 100%;
+      max-width: 24rem;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      font: inherit;
+      border: 1px solid #444;
+      border-radius: 6px;
+    }
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 1.2rem 0;
+      font-weight: 400;
+    }
+    .consent input { margin-top: 6px; flex: 0 0 auto; }
+    button {
+      font: inherit;
+      font-weight: 600;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 6px;
+      background: #111;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:disabled { background: #888; cursor: not-allowed; }
+    .note { font-size: 0.95rem; color: #333; }
+    .ok { padding: 12px; border: 1px solid #1a7f37; background: #f0fff4; }
+    .err { color: #b00020; }
+    .script { background: #f5f5f5; padding: 12px 16px; border-radius: 6px; }
+
+  </style>
+</head>
+<body>
+  <h1>Rodney Gainous Jr Texts</h1>
+  <p>This is the text message program of Gainous Media and Tech Group, the business of Rodney Gainous Jr. If you sign up, you will receive a small number of personal and business notices, such as dinner menus, meeting logistics, and appointment reminders. These are not marketing or promotional texts.</p>
+  <p class="note">Message frequency varies. Most people get only a few texts a month. Msg &amp; data rates may apply. Reply STOP to any text to opt out. Reply HELP for help, or email <a href="mailto:rodney.gainous@gmail.com">rodney.gainous@gmail.com</a>. Consent to receive texts is not a condition of buying anything.</p>
+
+  <h2>Sign up on this page</h2>
+  <p>Enter your mobile number and check the box below to agree. We will not add you unless you give this consent.</p>
+  <form id="optin-form" novalidate>
+    <label for="name">Your name (optional)</label>
+    <input id="name" name="name" type="text" autocomplete="name">
+
+    <label for="phone">Mobile phone number</label>
+    <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="555-555-5555">
+
+    <label class="consent" for="consent">
+      <input id="consent" name="consent" type="checkbox" required>
+      <span>I agree to receive recurring personal and business text messages from Rodney Gainous Jr Texts, a program of Gainous Media and Tech Group, such as dinner menus, meeting logistics, and appointment reminders. These are not marketing or promotional texts. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out and HELP for help. I have read and agree to the <a href="/sms/terms">Text Message Terms and Conditions</a> and the <a href="/sms/privacy">Text Message Privacy Policy</a>. The privacy policy states that mobile numbers are not shared with third parties or affiliates for marketing or promotional purposes.</span>
+    </label>
+    <p id="form-error" class="err" hidden></p>
+    <button type="submit">Agree and sign up</button>
+  </form>
+  <p id="form-ok" class="ok" hidden>Thank you. Your request has been prepared as an email to rodney.gainous@gmail.com with your number and consent. Send that email, or email the same details yourself, to finish signing up. You can opt out later by replying STOP to any text.</p>
+
+  <h2>Other ways to sign up</h2>
+  <p>You can also sign up in person or by email. No one is added from a purchased or rented list.</p>
+  <h2>In-person consent script</h2>
+  <p>When someone signs up in person, Rodney Gainous Jr asks for their mobile number and reads this script. They must clearly agree before they are added:</p>
+  <p class="script">"Would you like to receive recurring personal and business text messages from Rodney Gainous Jr Texts, a program of Gainous Media and Tech Group, such as dinner menus, meeting logistics, and appointment reminders? These are not marketing texts. Message frequency varies. Message and data rates may apply. You can reply STOP at any time to opt out and HELP for help. Terms are at https://rodneygainous.com/sms/terms and the privacy policy is at https://rodneygainous.com/sms/privacy."</p>
+  <h2>Email sign-up</h2>
+  <p>You can email your mobile number to <a href="mailto:rodney.gainous@gmail.com">rodney.gainous@gmail.com</a> and say that you agree to receive Rodney Gainous Jr Texts, including dinner menus, meeting logistics, and appointment reminders. The same terms, privacy policy, frequency, rate, STOP, and HELP details apply.</p>
+  <p>A screenshot of this opt-in page is at <a href="/sms/opt-in-screenshot.png">https://rodneygainous.com/sms/opt-in-screenshot.png</a>.</p>
+  <p><a href="/sms/terms">Terms</a> · <a href="/sms/privacy">Privacy policy</a></p>
+  <script>
+    (function () {
+      var form = document.getElementById("optin-form");
+      var phone = document.getElementById("phone");
+      var name = document.getElementById("name");
+      var consent = document.getElementById("consent");
+      var err = document.getElementById("form-error");
+      var ok = document.getElementById("form-ok");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        err.hidden = true;
+        ok.hidden = true;
+        var number = (phone.value || "").trim();
+        if (!number) {
+          err.textContent = "Please enter your mobile phone number.";
+          err.hidden = false;
+          phone.focus();
+          return;
+        }
+        if (!consent.checked) {
+          err.textContent = "Please check the box to agree before signing up.";
+          err.hidden = false;
+          consent.focus();
+          return;
+        }
+        var who = (name.value || "").trim();
+        var body = "I agree to receive recurring personal and business text messages from Rodney Gainous Jr Texts (dinner menus, meeting logistics, and appointment reminders; no marketing). Message frequency varies. Msg and data rates may apply. Reply STOP to opt out and HELP for help.\n\nMobile number: " + number + (who ? "\nName: " + who : "");
+        var mailto = "mailto:rodney.gainous@gmail.com?subject=" + encodeURIComponent("SMS opt-in for Rodney Gainous Jr Texts") + "&body=" + encodeURIComponent(body);
+        window.location.href = mailto;
+        ok.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -2,6 +2,10 @@
 
 This history records visitor-facing changes from merged pull requests. Dates use Eastern time. Earlier entries describe what changed at the time, including features that have since been removed.
 
+## 2026-12-05
+
+- Added a public text message opt-in page at `/sms`, and updated the privacy and terms pages so they list the website form, the in-person script, and email signup.
+
 ## 2026-12-04
 
 - Added text message Privacy Policy and Terms and Conditions pages for Gainous Media and Tech Group at `/sms/privacy` and `/sms/terms`.
