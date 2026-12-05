@@ -25,6 +25,10 @@ Run `npm run preview` to serve the built files locally. Vite's development and p
 
 The [static mirror](https://rodneyg.github.io/rodney-gainous-site/) deploys from `main` through GitHub Actions. The Pages build skips the feed refresh and uses the snapshots stored in the repository. It disables live Shorts requests, Vercel Analytics, and the Work with me view and click events.
 
+## Static pages
+
+Plain HTML pages in `public/` are served as they are, with no React. They include the Safe privacy and support pages at `/safe/privacy` and `/safe/support`, and the text message program pages for Gainous Media and Tech Group at `/sms/privacy` and `/sms/terms`.
+
 ## Stack
 
 Vite, TypeScript, React, shadcn/ui, and Tailwind CSS.
@@ -40,5 +44,6 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-04 feat(sms): add text message privacy and terms pages
 - 2026-12-04 ci(pr-standard): adopt the shared PR standard and README blocks
 <!-- WHATS-NEW:END -->
