@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { Send } from 'lucide-react';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { matchQA as matchCuratedAnswer } from './askRodneyMatcher.js';
+import { fetchMcpAnswer } from './askRodneyRemote.js';
 
 // ─── Data ──────────────────────────────────────────────────────────────────
 
@@ -176,17 +177,28 @@ const AIEngineerShowcase = () => {
     setInputValue('');
 
     const match = matchQA(text);
-    const answer = match ? match.a : FALLBACK_ANSWER;
-    const next = match ? match.followUps : [0, 4];
+    const reply = (answer: string, next: number[]) => {
+      timerRef.current = setTimeout(() => {
+        streamText(answer, committed => {
+          commitMessage(committed);
+          timerRef.current = setTimeout(() => {
+            setFollowUps(next);
+          }, 200);
+        });
+      }, 400);
+    };
 
-    timerRef.current = setTimeout(() => {
-      streamText(answer, committed => {
-        commitMessage(committed);
-        timerRef.current = setTimeout(() => {
-          setFollowUps(next);
-        }, 200);
-      });
-    }, 400);
+    // Curated answers stay first. Anything else goes to the Rodney MCP
+    // (public facts only) through /api/ask-rodney, with the old fallback
+    // answer if the MCP errors or has no grounded answer.
+    if (match) {
+      reply(match.a, match.followUps);
+      return;
+    }
+    setIsStreaming(true);
+    void fetchMcpAnswer(text.trim()).then(mcpAnswer => {
+      reply(mcpAnswer ?? FALLBACK_ANSWER, [0, 4]);
+    });
   };
 
   return (
