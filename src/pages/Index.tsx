@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Header from '@/components/Header';
+import { alignPortfolioToHash, hashIdFromLocation } from '@/lib/section-hash';
 import Hero from '@/components/Hero';
 import AIResearchSection from '@/components/AIResearchSection';
 import AIEngineerShowcase from '@/components/AIEngineerShowcase';
@@ -45,36 +46,60 @@ function moveSlide(deck: HTMLElement, direction: number) {
 
 const Index = () => {
   const deckRef = useRef<HTMLElement>(null);
+  const followHashRef = useRef(true);
   const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
     const deck = deckRef.current;
     if (!deck) return;
 
-    const navigateToHash = () => {
-      if (!window.location.hash) return;
-      let id = window.location.hash.slice(1);
-      try {
-        id = decodeURIComponent(id);
-      } catch {
-        // A malformed escape such as "#%" throws; fall back to the raw hash.
-      }
-      const target = document.getElementById(id);
-      const targetSlide = target?.closest<HTMLElement>('.portfolio-slide');
-      const targetIndex = targetSlide ? Array.from(deck.children).indexOf(targetSlide) : -1;
-      if (targetIndex >= 0) {
-        deck.scrollTo({ left: targetIndex * deck.clientWidth, behavior: 'instant' });
-        setActiveSlide(targetIndex);
-      }
+    const previousRestoration = history.scrollRestoration;
+    history.scrollRestoration = 'manual';
+
+    const settle = () => {
+      if (!followHashRef.current) return;
+      const index = alignPortfolioToHash(deck);
+      if (index != null) setActiveSlide(index);
     };
-    window.addEventListener('hashchange', navigateToHash);
-    navigateToHash();
+
+    const releaseHash = () => {
+      followHashRef.current = false;
+    };
+
+    const onHashChange = () => {
+      followHashRef.current = true;
+      settle();
+    };
+
+    // Images and embeds load after the first paint. Keep the hashed slide in place until the visitor moves.
+    const onMediaLoad = (event: Event) => {
+      if (event.target instanceof Element && deck.contains(event.target)) settle();
+    };
+
+    const onPointer = (event: Event) => {
+      if (event.isTrusted) releaseHash();
+    };
+
+    settle();
+    requestAnimationFrame(() => {
+      settle();
+      requestAnimationFrame(settle);
+    });
+    window.addEventListener('hashchange', onHashChange);
+    window.addEventListener('load', settle);
+    window.addEventListener('pageshow', settle);
+    deck.addEventListener('load', onMediaLoad, true);
+    deck.addEventListener('pointerdown', onPointer);
+    deck.addEventListener('touchstart', onPointer, { passive: true });
+    const resizeObserver = new ResizeObserver(() => settle());
+    resizeObserver.observe(deck);
 
     let lastWheelTime = -Infinity;
     let wheelDistance = 0;
     let wheelMoved = false;
 
     const handleWheel = (event: WheelEvent) => {
+      if (event.isTrusted) releaseHash();
       if (
         event.defaultPrevented || !event.cancelable || event.ctrlKey || event.shiftKey ||
         Math.abs(event.deltaY) <= Math.abs(event.deltaX)
@@ -101,6 +126,9 @@ const Index = () => {
     };
 
     const handleKey = (event: KeyboardEvent) => {
+      if (event.isTrusted && (event.key === 'Tab' || event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+        releaseHash();
+      }
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
 
@@ -118,12 +146,19 @@ const Index = () => {
     updateSlide();
     deck.addEventListener('scroll', updateSlide, { passive: true });
     deck.addEventListener('wheel', handleWheel, { passive: false });
-    window.addEventListener('keydown', handleKey);
+    window.addEventListener('keydown', handleKey, true);
     return () => {
+      history.scrollRestoration = previousRestoration;
+      resizeObserver.disconnect();
       deck.removeEventListener('scroll', updateSlide);
       deck.removeEventListener('wheel', handleWheel);
-      window.removeEventListener('keydown', handleKey);
-      window.removeEventListener('hashchange', navigateToHash);
+      deck.removeEventListener('load', onMediaLoad, true);
+      deck.removeEventListener('pointerdown', onPointer);
+      deck.removeEventListener('touchstart', onPointer);
+      window.removeEventListener('keydown', handleKey, true);
+      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('load', settle);
+      window.removeEventListener('pageshow', settle);
     };
   }, []);
 
@@ -138,12 +173,23 @@ const Index = () => {
             role="region"
             aria-label={title}
             tabIndex={0}
-            onFocus={() => {
+            onFocus={(event) => {
               const deck = deckRef.current;
               if (!deck) return;
+              if (followHashRef.current) {
+                const id = hashIdFromLocation();
+                const hashed = id ? document.getElementById(id)?.closest('.portfolio-slide') : null;
+                if (hashed && hashed !== event.currentTarget) return;
+              }
               const left = index * deck.clientWidth;
               if (Math.abs(deck.scrollLeft - left) >= 1) {
-                deck.scrollTo({ left, behavior: 'instant' });
+                deck.style.scrollSnapType = 'none';
+                deck.scrollLeft = left;
+                requestAnimationFrame(() => {
+                  requestAnimationFrame(() => {
+                    if (deck.style.scrollSnapType === 'none') deck.style.scrollSnapType = '';
+                  });
+                });
               }
               setActiveSlide(index);
             }}
@@ -154,14 +200,20 @@ const Index = () => {
       </main>
       <nav aria-label="Slide navigation" className="portfolio-controls flex items-center justify-center gap-3 border-t bg-background px-2 pt-1 text-sm sm:gap-5">
         <Button type="button" variant="ghost" size="icon" aria-label="Previous slide" aria-disabled={!activeSlide}
-          className="aria-disabled:opacity-40" onClick={() => deckRef.current && moveSlide(deckRef.current, -1)}>
+          className="aria-disabled:opacity-40" onClick={() => {
+            followHashRef.current = false;
+            if (deckRef.current) moveSlide(deckRef.current, -1);
+          }}>
           <ArrowLeft aria-hidden="true" />
         </Button>
         <span aria-live="polite" aria-atomic="true" className="w-44 text-center">
           {activeSlide + 1} / {slides.length} · {slides[activeSlide].title}
         </span>
         <Button type="button" variant="ghost" size="icon" aria-label="Next slide" aria-disabled={activeSlide === slides.length - 1}
-          className="aria-disabled:opacity-40" onClick={() => deckRef.current && moveSlide(deckRef.current, 1)}>
+          className="aria-disabled:opacity-40" onClick={() => {
+            followHashRef.current = false;
+            if (deckRef.current) moveSlide(deckRef.current, 1);
+          }}>
           <ArrowRight aria-hidden="true" />
         </Button>
       </nav>

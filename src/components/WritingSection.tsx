@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { BookOpen, ExternalLink, Eye, Heart, MessageCircle } from 'lucide-react';
+import { CopySectionLink } from '@/components/CopySectionLink';
 import mediumArticles from '@/data/medium-content.json';
 
 const WritingSection = () => {
@@ -13,15 +14,18 @@ const WritingSection = () => {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <motion.h3
-          className="mb-4 text-center text-balance text-4xl font-bold md:text-5xl"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          Writing
-        </motion.h3>
+        <div className="mb-4 flex flex-wrap items-center justify-center gap-1">
+          <motion.h3
+            className="text-center text-balance text-4xl font-bold md:text-5xl"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            Writing
+          </motion.h3>
+          <CopySectionLink id="writing" label="Writing" />
+        </div>
 
         <motion.p
           className="mx-auto mb-10 max-w-2xl text-center text-pretty text-lg leading-8 text-muted-foreground md:mb-12"

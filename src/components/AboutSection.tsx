@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { CopySectionLink } from '@/components/CopySectionLink';
 
 const AboutSection = () => {
   return (
@@ -13,15 +14,18 @@ const AboutSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <motion.h3 
-            className="text-4xl font-bold mb-12 tracking-tight"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            About <span className="text-muted-foreground">Me</span>
-          </motion.h3>
+          <div className="mb-12 flex flex-wrap items-center justify-center gap-1">
+            <motion.h3
+              className="text-4xl font-bold tracking-tight"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              About <span className="text-muted-foreground">Me</span>
+            </motion.h3>
+            <CopySectionLink id="about" label="About" />
+          </div>
           
           <motion.div
             className="space-y-8 text-lg leading-relaxed"

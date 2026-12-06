@@ -1,6 +1,6 @@
 # Personal Portfolio Website
 
-The source for [rodneygainous.com](https://rodneygainous.com), Rodney Gainous Jr.'s portfolio of AI products, research, work history, writing, and media. The homepage includes three AI Prototype Lab demos and an Ask Rodney slide that answers questions using curated responses. The Projects search field has the accessible name “Search projects” for screen readers.
+The source for [rodneygainous.com](https://rodneygainous.com), Rodney Gainous Jr.'s portfolio of AI products, research, work history, writing, and media. The homepage includes three AI Prototype Lab demos and an Ask Rodney slide that answers questions using curated responses. Direct links open a section on a fresh visit, for example [/#podcast](https://rodneygainous.com/#podcast). The Projects search field has the accessible name “Search projects” for screen readers.
 
 ## Getting started
 
@@ -44,6 +44,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-06 feat(portfolio): add direct links to homepage sections
 - 2026-12-05 feat(sms): add a public text message opt-in page
 - 2026-12-04 feat(sms): add text message privacy and terms pages
 - 2026-12-04 ci(pr-standard): adopt the shared PR standard and README blocks
