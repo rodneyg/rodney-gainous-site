@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import { attachDhashes } from './photo-hash.mjs';
 import { formatCount, parseCount } from './photo-stats.mjs';
 
 const PROFILE_HREF = 'https://www.pexels.com/@rodney-gainous-jr-1409588/';
@@ -183,6 +184,8 @@ if (shouldRun) {
   try {
     const html = await fetchText(STATS_HREF);
     const payload = buildPexelsSnapshot(parsePexelsStatsPage(html));
+    const previous = await readFallback();
+    payload.photos = await attachDhashes(payload.photos, previous?.photos);
     await mkdir(path.dirname(outputPath), { recursive: true });
     await writeFile(outputPath, `${JSON.stringify(payload, null, 2)}\n`);
     console.log(`Updated ${outputPath} with ${payload.photos.length} Pexels photos.`);

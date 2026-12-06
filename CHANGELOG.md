@@ -4,6 +4,7 @@ This history records visitor-facing changes from merged pull requests. Dates use
 
 ## 2026-12-06
 
+- Combined photos that appear on both Unsplash and Pexels into one card, with views and downloads added together and links to both sources. The section totals still add the two platform totals.
 - Added the Pexels photos to the Photography section, with a combined Unsplash and Pexels total for views and downloads that refreshes at build time.
 - Added direct links for the main homepage sections. A fresh visit to `/#podcast` opens the podcast slide, including after images load. Podcast, Projects, Experience, Writing, and About each have a control that copies that section's link.
 

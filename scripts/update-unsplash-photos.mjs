@@ -1,6 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import { attachDhashes } from './photo-hash.mjs';
+
 const username = 'rg2official';
 const outputPath = path.resolve('src/data/unsplash-photos.json');
 
@@ -82,6 +84,9 @@ try {
       .sort((a, b) => b.views - a.views || b.downloads - a.downloads)
       .slice(0, 4),
   };
+
+  const previous = await readFallback();
+  payload.photos = await attachDhashes(payload.photos, previous?.photos);
 
   await mkdir(path.dirname(outputPath), { recursive: true });
   await writeFile(outputPath, `${JSON.stringify(payload, null, 2)}\n`);

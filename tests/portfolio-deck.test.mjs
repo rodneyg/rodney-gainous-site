@@ -581,8 +581,12 @@ test('every built project card shows product visuals that link to the product', 
 test('the photography slide shows Pexels photos and combined Unsplash and Pexels totals', async () => {
   const unsplashData = JSON.parse(await import('node:fs/promises').then((fs) => fs.readFile(new URL('../src/data/unsplash-photos.json', import.meta.url), 'utf8')));
   const pexelsData = JSON.parse(await import('node:fs/promises').then((fs) => fs.readFile(new URL('../src/data/pexels-photos.json', import.meta.url), 'utf8')));
+  const photoMatches = JSON.parse(await import('node:fs/promises').then((fs) => fs.readFile(new URL('../src/data/photo-matches.json', import.meta.url), 'utf8')));
   const { combineTotals, labeledTotals } = await import('../scripts/photo-stats.mjs');
+  const { mergePhotoSets } = await import('../scripts/photo-merge.mjs');
   const combined = labeledTotals(combineTotals(unsplashData.profile, pexelsData.profile));
+  const gallery = mergePhotoSets(unsplashData.photos, pexelsData.photos, photoMatches);
+  const merged = gallery.filter((photo) => photo.sources.length > 1);
 
   await onPage({ viewport: { width: 390, height: 844 } }, async (page) => {
     await page.goto(`${url}/#photos`, { waitUntil: 'networkidle' });
@@ -592,7 +596,21 @@ test('the photography slide shows Pexels photos and combined Unsplash and Pexels
     assert.equal(await slide.getByText(combined.viewLabel, { exact: true }).count(), 1);
     assert.equal(await slide.getByText(combined.downloadLabel, { exact: true }).count(), 1);
     assert.equal(await slide.getByRole('link', { name: 'View Pexels' }).count(), 1);
+    const images = await slide.locator('.surface-card img').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('src')));
+    assert.equal(images.length, gallery.length);
+    assert.equal(new Set(images).size, images.length);
     assert.equal(await slide.locator('a[href*="pexels.com/photo/"]').count(), pexelsData.photos.length);
     assert.ok(await slide.getByText('Photo by Rodney Gainous Jr on Pexels').count() >= 1);
+    for (const photo of merged) {
+      const unsplashHref = photo.sources.find((source) => source.name === 'Unsplash').href;
+      const pexelsHref = photo.sources.find((source) => source.name === 'Pexels').href;
+      const card = slide.locator('.surface-card').filter({ has: page.locator(`img[src="${photo.image}"]`) });
+      assert.equal(await card.locator(`a[href="${unsplashHref}"]`).count(), 2);
+      assert.equal(await card.locator(`a[href="${pexelsHref}"]`).count(), 1);
+      assert.equal(await card.getByRole('link', { name: 'Unsplash', exact: true }).count(), 1);
+      assert.equal(await card.getByRole('link', { name: 'Pexels', exact: true }).count(), 1);
+      assert.ok(await card.getByText(photo.viewLabel, { exact: true }).count() >= 1);
+      assert.ok(await card.getByText(photo.downloadLabel, { exact: true }).count() >= 1);
+    }
   });
 });
