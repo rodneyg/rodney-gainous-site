@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { CopySectionLink } from '@/components/CopySectionLink';
 
 // Job experience data structured from the issue description
 const experiences = [
@@ -98,15 +99,18 @@ const ExperienceSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <motion.h2 
-            className="mb-4 text-balance text-4xl font-bold md:text-5xl"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            Professional <span className="text-muted-foreground">Journey</span>
-          </motion.h2>
+          <div className="mb-4 flex flex-wrap items-center justify-center gap-1">
+            <motion.h2
+              className="text-balance text-4xl font-bold md:text-5xl"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              Professional <span className="text-muted-foreground">Journey</span>
+            </motion.h2>
+            <CopySectionLink id="experience" label="Experience" />
+          </div>
           <motion.p
             className="mx-auto max-w-2xl text-pretty text-lg leading-8 text-muted-foreground"
             initial={{ opacity: 0, y: 20 }}

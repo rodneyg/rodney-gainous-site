@@ -170,7 +170,7 @@ test('tab focus moves the deck to the newly focused slide after project filters 
     await page.keyboard.press('Escape');
     await projects.focus();
 
-    for (let index = 0; index < 7; index += 1) await page.keyboard.press('Tab');
+    for (let index = 0; index < 8; index += 1) await page.keyboard.press('Tab');
 
     const research = page.locator('.portfolio-slide[aria-label="AI Research"]');
     const focusState = await research.evaluate((slide) => {
@@ -463,6 +463,83 @@ test('the AutoFighterPro card links to four verified demo videos and the repo', 
     const source = card.getByRole('link', { name: 'Source' });
     assert.equal(await source.getAttribute('href'), 'https://github.com/rodneyg/AutoFighterPro');
   });
+});
+
+test('fresh section links land on the section after images load', async () => {
+  const sections = [
+    ['#projects', 2, 'Selected Projects', 'Projects'],
+    ['#experience', 6, 'Professional Journey', 'Experience'],
+    ['#writing', 7, 'Writing', 'Writing'],
+    ['#podcast', 8, 'Beat The Odds', 'Podcast'],
+    ['#about', 11, 'About Me', 'About'],
+  ];
+
+  for (const viewport of [
+    { width: 1280, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    await onPage({ viewport, reducedMotion: 'reduce' }, async (page) => {
+      await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+
+      for (const [hash, index, heading, label] of sections) {
+        await page.goto(`${url}/${hash}`);
+        await expectSlide(page, index);
+        const title = page.getByRole('heading', { name: heading, exact: true });
+        await title.waitFor();
+        const place = await page.evaluate((sectionId) => {
+          const header = document.querySelector('header').getBoundingClientRect();
+          const section = document.getElementById(sectionId);
+          const slide = section.closest('.portfolio-slide').getBoundingClientRect();
+          const headingBox = section.querySelector('h2, h3').getBoundingClientRect();
+          return {
+            headerBottom: header.bottom,
+            headingTop: headingBox.top,
+            headingBottom: headingBox.bottom,
+            slideTop: slide.top,
+            slideBottom: slide.bottom,
+            slideLeft: slide.left,
+            slideRight: slide.right,
+          };
+        }, hash.slice(1));
+        assert.ok(place.slideLeft > -2 && place.slideLeft < 2, `${hash} slide is in view`);
+        assert.ok(place.headingTop >= place.headerBottom - 1, `${hash} heading is below the header`);
+        assert.ok(place.headingBottom <= place.slideBottom, `${hash} heading is inside the slide`);
+        assert.equal(await page.getByRole('button', { name: `Copy link to ${label}` }).count(), 1);
+
+        await page.reload();
+        await expectSlide(page, index);
+      }
+
+      await page.goto(`${url}/#podcast`);
+      await expectSlide(page, 8);
+      const copy = page.getByRole('button', { name: 'Copy link to Podcast' });
+      await copy.waitFor();
+      const copyBox = await copy.boundingBox();
+      assert.ok(
+        copyBox && copyBox.width >= 44 && copyBox.height >= 44,
+        `copy control is ${copyBox?.width} by ${copyBox?.height}`,
+      );
+
+      await page.evaluate(() => {
+        const deck = document.querySelector('.portfolio-deck');
+        deck.scrollLeft = 0;
+        document.querySelector('#podcast img').dispatchEvent(new Event('load'));
+      });
+      await expectSlide(page, 8);
+
+      await copy.click();
+      await page.getByRole('button', { name: 'Copied link to Podcast' }).waitFor();
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `${url}/#podcast`);
+      await expectSlide(page, 8);
+
+      await page.getByRole('button', { name: 'Next slide' }).click();
+      await expectSlide(page, 9);
+      await page.evaluate(() => {
+        document.querySelector('#podcast img').dispatchEvent(new Event('load'));
+      });
+      await expectSlide(page, 9);
+    });
+  }
 });
 
 test('every built project card shows product visuals that link to the product', async () => {

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, Headphones, HeartHandshake, Instagram, Music, Play, Youtube } from 'lucide-react';
+import { CopySectionLink } from '@/components/CopySectionLink';
 import fallbackPodcastClips from '@/data/beat-the-odds-shorts.json';
 import episodes from '@/data/beat-the-odds-episodes.json';
 import { useLiveShorts } from '@/hooks/use-live-shorts';
@@ -71,9 +72,12 @@ const PodcastSection = ({ isActive }: { isActive: boolean }) => {
             />
           </div>
           <div className="min-w-0">
-            <h2 className="text-4xl font-bold md:text-6xl">
-              Beat The Odds
-            </h2>
+            <div className="flex items-center gap-1">
+              <h2 className="min-w-0 text-4xl font-bold md:text-6xl">
+                Beat The Odds
+              </h2>
+              <CopySectionLink id="podcast" label="Podcast" />
+            </div>
             <p className="mt-2 text-base text-muted-foreground md:text-lg">
               with Dre, Rodney, and Brylan
             </p>

@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { CopySectionLink } from '@/components/CopySectionLink';
 import ProjectFilter from '@/components/ProjectFilter';
 import { ExternalLink, Github, Play, SearchX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -270,9 +271,12 @@ const ProjectsNarrative = () => {
           transition={{ duration: 0.5 }}
           className="mb-10 text-center md:mb-12"
         >
-          <h2 className="mb-4 text-balance text-4xl font-bold md:text-5xl">
-            Selected Projects
-          </h2>
+          <div className="mb-4 flex flex-wrap items-center justify-center gap-1">
+            <h2 className="text-balance text-4xl font-bold md:text-5xl">
+              Selected Projects
+            </h2>
+            <CopySectionLink id="projects" label="Projects" />
+          </div>
           <p className="mx-auto max-w-2xl text-pretty text-lg leading-8 text-muted-foreground">
             AI products, privacy tools, and projects that automate everyday tasks.
           </p>
