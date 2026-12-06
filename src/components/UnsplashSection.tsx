@@ -2,6 +2,15 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Download, ExternalLink, Eye } from 'lucide-react';
 import unsplashData from '@/data/unsplash-photos.json';
+import pexelsData from '@/data/pexels-photos.json';
+import { combineTotals, labeledTotals } from '@/lib/photo-stats';
+
+const combined = labeledTotals(combineTotals(unsplashData.profile, pexelsData.profile));
+
+const photos = [
+  ...unsplashData.photos.map((photo) => ({ ...photo, source: 'Unsplash' as const })),
+  ...pexelsData.photos.map((photo) => ({ ...photo, source: photo.source ?? 'Pexels' })),
+].sort((left, right) => right.views - left.views || right.downloads - left.downloads);
 
 const UnsplashSection = () => {
   return (
@@ -31,7 +40,7 @@ const UnsplashSection = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              Unsplash
+              Unsplash and Pexels
             </motion.h2>
             <motion.p
               className="mt-4 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground"
@@ -40,7 +49,7 @@ const UnsplashSection = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              Photos I have shared on Unsplash.
+              Photos I have shared on Unsplash and Pexels.
             </motion.p>
           </div>
 
@@ -51,14 +60,18 @@ const UnsplashSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
           >
-            <span className="inline-flex min-h-10 items-center gap-2 rounded-lg border bg-card px-4 py-2 text-sm font-medium">
-              <Eye className="size-4 text-muted-foreground" aria-hidden="true" />
-              {unsplashData.profile.viewLabel}
-            </span>
-            <span className="inline-flex min-h-10 items-center gap-2 rounded-lg border bg-card px-4 py-2 text-sm font-medium">
-              <Download className="size-4 text-muted-foreground" aria-hidden="true" />
-              {unsplashData.profile.downloadLabel}
-            </span>
+            {combined.viewLabel ? (
+              <span className="inline-flex min-h-10 items-center gap-2 rounded-lg border bg-card px-4 py-2 text-sm font-medium">
+                <Eye className="size-4 text-muted-foreground" aria-hidden="true" />
+                {combined.viewLabel}
+              </span>
+            ) : null}
+            {combined.downloadLabel ? (
+              <span className="inline-flex min-h-10 items-center gap-2 rounded-lg border bg-card px-4 py-2 text-sm font-medium">
+                <Download className="size-4 text-muted-foreground" aria-hidden="true" />
+                {combined.downloadLabel}
+              </span>
+            ) : null}
           </motion.div>
         </div>
 
@@ -69,9 +82,9 @@ const UnsplashSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          {unsplashData.photos.map((photo) => (
+          {photos.map((photo) => (
             <motion.a
-              key={photo.id}
+              key={`${photo.source}-${photo.id}`}
               href={photo.href}
               target="_blank"
               rel="noopener noreferrer"
@@ -88,15 +101,20 @@ const UnsplashSection = () => {
                 />
               </div>
               <div className="flex items-center justify-between gap-3 p-4">
-                <div className="flex flex-wrap gap-3 text-xs font-medium text-muted-foreground">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Eye className="size-3.5" aria-hidden="true" />
-                    {photo.viewLabel}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Download className="size-3.5" aria-hidden="true" />
-                    {photo.downloadLabel}
-                  </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-foreground">
+                    Photo by Rodney Gainous Jr on {photo.source}
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-3 text-xs font-medium text-muted-foreground">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Eye className="size-3.5" aria-hidden="true" />
+                      {photo.viewLabel}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Download className="size-3.5" aria-hidden="true" />
+                      {photo.downloadLabel}
+                    </span>
+                  </div>
                 </div>
                 <ExternalLink className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
               </div>
@@ -104,7 +122,7 @@ const UnsplashSection = () => {
           ))}
         </motion.div>
 
-        <div className="mt-6 flex justify-center">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <a
             href={unsplashData.profile.href}
             target="_blank"
@@ -112,6 +130,15 @@ const UnsplashSection = () => {
             className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-4 py-2 font-medium transition-[background-color,border-color] hover:border-primary/30 hover:bg-muted/50"
           >
             View Unsplash
+            <ExternalLink className="size-4" aria-hidden="true" />
+          </a>
+          <a
+            href={pexelsData.profile.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-4 py-2 font-medium transition-[background-color,border-color] hover:border-primary/30 hover:bg-muted/50"
+          >
+            View Pexels
             <ExternalLink className="size-4" aria-hidden="true" />
           </a>
         </div>

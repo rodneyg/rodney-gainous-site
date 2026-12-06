@@ -577,3 +577,22 @@ test('every built project card shows product visuals that link to the product', 
     assert.equal(await conceptCard.locator('img[src*="project-visuals/"]').count(), 0);
   });
 });
+
+test('the photography slide shows Pexels photos and combined Unsplash and Pexels totals', async () => {
+  const unsplashData = JSON.parse(await import('node:fs/promises').then((fs) => fs.readFile(new URL('../src/data/unsplash-photos.json', import.meta.url), 'utf8')));
+  const pexelsData = JSON.parse(await import('node:fs/promises').then((fs) => fs.readFile(new URL('../src/data/pexels-photos.json', import.meta.url), 'utf8')));
+  const { combineTotals, labeledTotals } = await import('../scripts/photo-stats.mjs');
+  const combined = labeledTotals(combineTotals(unsplashData.profile, pexelsData.profile));
+
+  await onPage({ viewport: { width: 390, height: 844 } }, async (page) => {
+    await page.goto(`${url}/#photos`, { waitUntil: 'networkidle' });
+    await expectSlide(page, 10);
+    const slide = page.locator('.portfolio-slide[aria-label="Photography"]');
+    assert.equal(await slide.getByRole('heading', { name: 'Unsplash and Pexels' }).count(), 1);
+    assert.equal(await slide.getByText(combined.viewLabel, { exact: true }).count(), 1);
+    assert.equal(await slide.getByText(combined.downloadLabel, { exact: true }).count(), 1);
+    assert.equal(await slide.getByRole('link', { name: 'View Pexels' }).count(), 1);
+    assert.equal(await slide.locator('a[href*="pexels.com/photo/"]').count(), pexelsData.photos.length);
+    assert.ok(await slide.getByText('Photo by Rodney Gainous Jr on Pexels').count() >= 1);
+  });
+});
