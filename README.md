@@ -17,7 +17,7 @@ Open the local URL printed by Vite.
 
 ## Production build
 
-Run `npm run build` to create the production bundle in `dist/`. Before bundling, the build scripts try to refresh the YouTube Shorts, Medium, and Unsplash snapshots. If a refresh fails, they log a warning and use the existing snapshots when those files are available. If a required snapshot is missing, the build can continue, but that feed has no fallback data.
+Run `npm run build` to create the production bundle in `dist/`. Before bundling, the build scripts try to refresh the YouTube Shorts, Medium, Unsplash, and Pexels snapshots. If a refresh fails, they log a warning and use the existing snapshots when those files are available. If a required snapshot is missing, the build can continue, but that feed has no fallback data.
 
 Run `npm run preview` to serve the built files locally. Vite's development and preview servers serve the front end only. YouTube and Podcast start with bundled Shorts. They ignore invalid entries from the deployed `/api/top-youtube-shorts` endpoint and keep showing the bundled videos if the request fails or returns no usable Shorts.
 
@@ -44,6 +44,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-06 feat(portfolio): add Pexels photos and combined view and download totals
 - 2026-12-06 feat(portfolio): add direct links to homepage sections
 - 2026-12-05 feat(sms): add a public text message opt-in page
 - 2026-12-04 feat(sms): add text message privacy and terms pages

@@ -4,6 +4,7 @@ This history records visitor-facing changes from merged pull requests. Dates use
 
 ## 2026-12-06
 
+- Added the Pexels photos to the Photography section, with a combined Unsplash and Pexels total for views and downloads that refreshes at build time.
 - Added direct links for the main homepage sections. A fresh visit to `/#podcast` opens the podcast slide, including after images load. Podcast, Projects, Experience, Writing, and About each have a control that copies that section's link.
 
 ## 2026-12-05
