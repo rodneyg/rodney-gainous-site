@@ -202,6 +202,18 @@ test('Ask Rodney question input meets the mobile touch target minimum', async ()
   });
 });
 
+test('Ask Rodney uses a small avatar asset for its small chat portrait', async () => {
+  await onPage({ viewport: { width: 390, height: 844 } }, async (page) => {
+    await page.goto(`${url}/#ai-engineer`);
+    await expectSlide(page, 4);
+    const avatar = page.locator('#ai-engineer img[alt="Rodney"]').first();
+    await avatar.evaluate((image) => image.decode());
+    const dimensions = await avatar.evaluate((image) => [image.naturalWidth, image.naturalHeight]);
+    assert.deepEqual(dimensions, [64, 64]);
+    assert.match(await avatar.getAttribute('src'), /rodney-avatar-64\.jpg$/);
+  });
+});
+
 test('mobile swipes and menu links navigate the same deck', async () => {
   await onPage({ ...devices['iPhone 13'], reducedMotion: 'reduce' }, async (page) => {
     await page.goto(url);

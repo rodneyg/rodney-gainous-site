@@ -5,6 +5,8 @@ import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { matchQA as matchCuratedAnswer } from './askRodneyMatcher.js';
 import { fetchMcpAnswer } from './askRodneyRemote.js';
 
+const avatarSrc = `${import.meta.env.BASE_URL}rodney-avatar-64.jpg`;
+
 // ─── Data ──────────────────────────────────────────────────────────────────
 
 interface QAPair {
@@ -242,7 +244,7 @@ const AIEngineerShowcase = () => {
           {/* Card header */}
           <div className="flex items-center gap-3 px-5 py-4 border-b border-border/50 bg-muted/20">
             <Avatar className="w-8 h-8 border border-border/60">
-              <AvatarImage src="/temp-avatar.jpg" alt="Rodney" />
+              <AvatarImage src={avatarSrc} alt="Rodney" />
               <AvatarFallback className="text-xs font-bold bg-primary/10">RG</AvatarFallback>
             </Avatar>
             <div>
@@ -271,7 +273,7 @@ const AIEngineerShowcase = () => {
               >
                 {msg.role === 'ai' && (
                   <Avatar className="w-6 h-6 shrink-0 border border-border/50">
-                    <AvatarImage src="/temp-avatar.jpg" alt="Rodney" />
+                    <AvatarImage src={avatarSrc} alt="Rodney" />
                     <AvatarFallback className="text-[9px] font-bold bg-primary/10">RG</AvatarFallback>
                   </Avatar>
                 )}
@@ -291,7 +293,7 @@ const AIEngineerShowcase = () => {
             {isStreaming && (
               <div className="flex gap-2.5 items-end">
                 <Avatar className="w-6 h-6 shrink-0 border border-border/50">
-                  <AvatarImage src="/temp-avatar.jpg" alt="Rodney" />
+                  <AvatarImage src={avatarSrc} alt="Rodney" />
                   <AvatarFallback className="text-[9px] font-bold bg-primary/10">RG</AvatarFallback>
                 </Avatar>
                 <div className="text-sm leading-relaxed px-4 py-2.5 rounded-2xl rounded-bl-sm bg-muted max-w-[85%]">
