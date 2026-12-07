@@ -44,6 +44,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-07 fix(seo): serve a sitemap.xml instead of a 404
 - 2026-12-07 perf(portfolio): serve a 64px avatar in Ask Rodney
 - 2026-12-07 fix(site): stop the missing favicon.ico 404 on every page
 - 2026-12-06 feat(portfolio): open the homepage with a portrait
