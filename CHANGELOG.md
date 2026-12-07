@@ -4,6 +4,7 @@ This history records visitor-facing changes from merged pull requests. Dates use
 
 ## 2026-12-07
 
+- Stopped the SAFE support page at `/safe/support` from requesting a missing `/favicon.ico`, which logged a 404 console error on every visit.
 - Stopped browsers from requesting a missing `/favicon.ico` on the homepage and the text message, SAFE privacy, and AI code review pages, which logged a 404 console error on every visit.
 
 ## 2026-12-06
