@@ -5,7 +5,7 @@ const portraitSizes = '(min-width: 768px) 40rem, calc(100vw - 1.5rem)';
 
 const Hero = () => {
   return (
-    <section className="relative h-full overflow-hidden">
+    <section className="relative min-h-0 w-full shrink-0 basis-[calc(100%-4.75rem)] overflow-hidden">
       <div className="absolute inset-3 overflow-hidden rounded-[1.75rem] bg-neutral-950 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_18px_40px_rgba(0,0,0,0.12)] md:inset-y-6 md:inset-x-auto md:left-1/2 md:w-[min(40rem,calc(100%-3rem))] md:-translate-x-1/2 md:rounded-[2rem] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_18px_40px_rgba(0,0,0,0.45)]">
         <picture>
           <source type="image/webp" srcSet={`${portraitWebp} 483w`} sizes={portraitSizes} />

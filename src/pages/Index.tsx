@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Header from '@/components/Header';
 import { alignPortfolioToHash, hashIdFromLocation } from '@/lib/section-hash';
 import Hero from '@/components/Hero';
+import ProofSequence from '@/components/ProofSequence';
 import AIResearchSection from '@/components/AIResearchSection';
 import AIEngineerShowcase from '@/components/AIEngineerShowcase';
 import SafeLabSection from '@/components/SafeLabSection';
@@ -19,7 +20,7 @@ import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 
 const slides = [
-  { title: 'Introduction', content: <Hero /> },
+  { title: 'Introduction', content: <><Hero /><ProofSequence /></> },
   { title: 'Tech Stack', content: <TechStackBlock /> },
   { title: 'Projects', content: <ProjectsSection /> },
   { title: 'AI Research', content: <AIResearchSection /> },
@@ -169,7 +170,7 @@ const Index = () => {
         {slides.map(({ title, content }, index) => (
           <div
             key={title}
-            className="portfolio-slide"
+            className={title === 'Introduction' ? 'portfolio-slide flex flex-col' : 'portfolio-slide'}
             role="region"
             aria-label={title}
             tabIndex={0}
