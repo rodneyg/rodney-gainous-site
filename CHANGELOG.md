@@ -2,6 +2,10 @@
 
 This history records visitor-facing changes from merged pull requests. Dates use Eastern time. Earlier entries describe what changed at the time, including features that have since been removed.
 
+## 2026-12-07
+
+- Added a scroll of highlights under the homepage portrait, using work, writing, and photo totals already on the site.
+
 ## 2026-12-06
 
 - Opened the homepage with a large portrait, and removed the "I build AI products" headline.

@@ -44,6 +44,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-07 feat(portfolio): add a highlight sequence under the portrait
 - 2026-12-06 feat(portfolio): open the homepage with a portrait
 - 2026-12-06 feat(portfolio): merge duplicate Unsplash and Pexels photos
 - 2026-12-06 feat(portfolio): add Pexels photos and combined view and download totals
