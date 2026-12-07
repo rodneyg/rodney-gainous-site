@@ -518,8 +518,10 @@ test('fresh section links land on the section after images load', async () => {
       const copy = page.getByRole('button', { name: 'Copy link to Podcast' });
       await copy.waitFor();
       const copyBox = await copy.boundingBox();
+      // Motion transforms can round an authored 44px target down by a fraction of a CSS pixel.
+      const touchTargetFloor = 44 - 0.01;
       assert.ok(
-        copyBox && copyBox.width >= 44 && copyBox.height >= 44,
+        copyBox && copyBox.width >= touchTargetFloor && copyBox.height >= touchTargetFloor,
         `copy control is ${copyBox?.width} by ${copyBox?.height}`,
       );
 
