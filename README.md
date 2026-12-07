@@ -44,6 +44,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-07 perf(images): shrink the hero portrait webp
 - 2026-12-07 fix(site): serve the legacy favicon.ico endpoint
 - 2026-12-07 fix(site): stop the favicon.ico 404 on the SAFE support page
 - 2026-12-07 fix(seo): serve a sitemap.xml instead of a 404
