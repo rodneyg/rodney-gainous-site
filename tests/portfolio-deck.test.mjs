@@ -69,10 +69,12 @@ test('wheel, arrows and native horizontal gestures snap one full-width slide at 
 
     await page.waitForFunction(() => {
       const hero = document.querySelector('.portfolio-slide');
-      return hero.scrollHeight - hero.clientHeight <= 1;
+      return hero.scrollHeight - hero.clientHeight > 1;
     });
-    await page.mouse.move(100, 250);
-    await page.mouse.wheel(0, 100);
+    await page.mouse.move(640, 400);
+    await page.mouse.wheel(0, 160);
+    await expectSlide(page, 0);
+    await page.keyboard.press('ArrowRight');
     await expectSlide(page, 1);
     await page.keyboard.press('ArrowRight');
     await expectSlide(page, 2);
@@ -94,6 +96,10 @@ test('wheel, arrows and native horizontal gestures snap one full-width slide at 
     await expectSlide(page, 0);
     const introduction = page.locator('.portfolio-slide[aria-label="Introduction"]');
     assert.equal(await introduction.locator('img[alt="Rodney Gainous Jr. smiling outdoors"]').count(), 1);
+    assert.match(await introduction.innerText(), /AutoFighterPro/);
+    assert.match(await introduction.innerText(), /ScreenHawk/);
+    assert.equal(await introduction.locator('a[href="#podcast"]').count(), 1);
+    assert.equal(await introduction.locator('a[href="#photos"]').count(), 1);
     assert.doesNotMatch(await introduction.innerText(), /I build/);
     await page.locator('header').getByRole('link', { name: 'Projects' }).click();
     await expectSlide(page, 2);
