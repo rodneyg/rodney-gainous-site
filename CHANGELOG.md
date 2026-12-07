@@ -4,6 +4,7 @@ This history records visitor-facing changes from merged pull requests. Dates use
 
 ## 2026-12-07
 
+- Put real pictures on the highlight cards: the AutoFighterPro demo, the install chart, the Safe logo photo, the ScreenHawk screenshot, and the podcast cover.
 - Added a scroll of highlights under the homepage portrait, using work, writing, and photo totals already on the site.
 - Stopped the SAFE support page at `/safe/support` from requesting a missing `/favicon.ico`, which logged a 404 console error on every visit.
 - Stopped browsers from requesting a missing `/favicon.ico` on the homepage and the text message, SAFE privacy, and AI code review pages, which logged a 404 console error on every visit.
