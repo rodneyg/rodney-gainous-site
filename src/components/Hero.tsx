@@ -1,81 +1,43 @@
-
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { ArrowRight } from "lucide-react";
-import EnhancedButton from '@/components/EnhancedButton';
+const base = import.meta.env.BASE_URL;
+const portraitJpeg = `${base}temp-avatar.jpg`;
+const portraitWebp = `${base}rodney-portrait.webp`;
+const portraitSizes = '(min-width: 768px) 40rem, calc(100vw - 1.5rem)';
 
 const Hero = () => {
-  const scrollToProjects = () => {
-    document.getElementById('projects')?.scrollIntoView();
-  };
-
   return (
-    <section className="relative flex min-h-full items-center justify-center overflow-hidden px-6 py-6">
-      <div className="absolute inset-x-0 top-0 h-px bg-border" />
-
-      <motion.div 
-        className="relative z-10 mx-auto max-w-5xl text-center"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-      >
-        {/* Personal Avatar */}
-        <motion.div
-          className="mb-5 flex justify-center"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-        >
-          <motion.div
-            whileHover={{ scale: 1.02 }}
-            transition={{ type: "spring", duration: 0.3, bounce: 0 }}
-          >
-            <Avatar className="size-24 border-4 border-background shadow-lg ring-1 ring-black/10 sm:size-32 dark:ring-white/10">
-              <AvatarImage 
-                src={`${import.meta.env.BASE_URL}temp-avatar.jpg`}
-                alt="Rodney Gainous - Smiling professional headshot"
-                className="object-cover"
-              />
-              <AvatarFallback className="bg-muted text-3xl font-bold md:text-4xl">
-                RG
-              </AvatarFallback>
-            </Avatar>
-          </motion.div>
-        </motion.div>
-
-        <motion.h2 
-          className="mb-5 text-[clamp(2.25rem,min(13vw,8dvh),5rem)] font-bold leading-none"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-        >
-          I build <span className="block text-muted-foreground font-medium">AI products.</span>
-        </motion.h2>
-        
-        <motion.p 
-          className="mx-auto mb-6 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-xl"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
-        >
-          I’m Rodney Gainous Jr., an AI engineer. I built ScreenHawk to answer questions about what’s on your screen and SafeDose to guide syringe dosing.
-        </motion.p>
-        
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
-        >
-          <EnhancedButton
-            onClick={scrollToProjects}
-            size="lg"
-            rightIcon={<ArrowRight className="size-5" />}
-          >
-            See my work
-          </EnhancedButton>
-        </motion.div>
-      </motion.div>
+    <section className="relative h-full overflow-hidden">
+      <div className="absolute inset-3 overflow-hidden rounded-[1.75rem] bg-neutral-950 shadow-[0_0_0_1px_rgba(0,0,0,0.06),0_18px_40px_rgba(0,0,0,0.12)] md:inset-y-6 md:inset-x-auto md:left-1/2 md:w-[min(40rem,calc(100%-3rem))] md:-translate-x-1/2 md:rounded-[2rem] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_18px_40px_rgba(0,0,0,0.45)]">
+        <picture>
+          <source type="image/webp" srcSet={`${portraitWebp} 483w`} sizes={portraitSizes} />
+          <img
+            src={portraitJpeg}
+            srcSet={`${portraitJpeg} 483w`}
+            sizes={portraitSizes}
+            width={483}
+            height={483}
+            alt="Rodney Gainous Jr. smiling outdoors"
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+        </picture>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(to top, rgba(0,0,0,0.74) 0%, rgba(0,0,0,0.4) 18%, rgba(0,0,0,0.08) 38%, rgba(0,0,0,0) 56%)',
+          }}
+        />
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-5 sm:px-7 sm:pb-7">
+          <h2 className="text-[1.75rem] font-semibold leading-none tracking-tight text-white sm:text-4xl [text-shadow:0_1px_16px_rgba(0,0,0,0.35)]">
+            Rodney Gainous Jr.
+          </h2>
+          <p className="mt-2 text-sm font-medium text-white/85 sm:text-base [text-shadow:0_1px_10px_rgba(0,0,0,0.35)]">
+            AI engineer
+          </p>
+        </div>
+      </div>
     </section>
   );
 };

@@ -92,7 +92,10 @@ test('wheel, arrows and native horizontal gestures snap one full-width slide at 
     const previous = page.getByRole('button', { name: 'Previous slide' });
     await previous.click();
     await expectSlide(page, 0);
-    await page.getByRole('button', { name: 'See my work' }).click();
+    const introduction = page.locator('.portfolio-slide[aria-label="Introduction"]');
+    assert.equal(await introduction.locator('img[alt="Rodney Gainous Jr. smiling outdoors"]').count(), 1);
+    assert.doesNotMatch(await introduction.innerText(), /I build/);
+    await page.locator('header').getByRole('link', { name: 'Projects' }).click();
     await expectSlide(page, 2);
   });
 });
@@ -300,7 +303,7 @@ test('the deck fetches Shorts on first visit to each media slide', async () => {
 
     await page.goto(url);
     await expectSlide(page, 0);
-    await page.getByRole('button', { name: 'See my work' }).click();
+    await page.locator('header').getByRole('link', { name: 'Projects' }).click();
     await expectSlide(page, 2);
     assert.deepEqual(requestedChannels, []);
 
