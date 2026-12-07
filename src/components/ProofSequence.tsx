@@ -7,6 +7,7 @@ import { combineTotals, labeledTotals } from '@/lib/photo-stats';
 const base = import.meta.env.BASE_URL;
 const photoTotals = labeledTotals(combineTotals(unsplashData.profile, pexelsData.profile));
 const photoStill = unsplashData.photos.find((photo) => photo.id === 'mXSJOKS4xws');
+const safeStill = pexelsData.photos.find((photo) => photo.id === '5181617');
 const followStory = mediumArticles.find((article) => article.articleId === '304f0e87cfb6');
 const downloadStory = mediumArticles.find((article) => article.articleId === 'db389a7ce1c9');
 const followAmount = followStory?.title.match(/\$[\d,]+/)?.[0];
@@ -19,7 +20,6 @@ type ProofItem = {
   image?: string;
   imageAlt?: string;
   imageClass?: string;
-  solidCaption?: boolean;
   mark?: string;
 };
 
@@ -29,6 +29,9 @@ const items: ProofItem[] = [
     title: 'AutoFighterPro',
     mark: 'Roughly $500K',
     detail: 'Built at 13. Roughly $500K in revenue from automating RuneScape.',
+    image: 'https://i.ytimg.com/vi/QLvFNIMU-_k/hqdefault.jpg',
+    imageAlt: 'AutoFighterPro running in a 2010 demo',
+    imageClass: 'object-center',
   },
   {
     href: '#photos',
@@ -53,6 +56,9 @@ const items: ProofItem[] = [
         title: 'High school',
         mark: downloadAmount.replace(/\s+downloads/i, ''),
         detail: downloadStory.description,
+        image: downloadStory.image,
+        imageAlt: 'Install chart for the high school Android project',
+        imageClass: 'object-[center_30%]',
       }]
     : []),
   {
@@ -60,6 +66,9 @@ const items: ProofItem[] = [
     title: 'Founder',
     mark: 'Safe',
     detail: 'A venture-backed security startup. The Upfront Ventures residency led to an investment.',
+    image: safeStill?.image,
+    imageAlt: safeStill?.title ?? 'Safe',
+    imageClass: 'origin-bottom scale-[2.4] object-bottom',
   },
   {
     href: '#projects',
@@ -67,8 +76,7 @@ const items: ProofItem[] = [
     detail: 'Select part of your screen and ask a question about what you see.',
     image: `${base}project-visuals/screenhawk-1.webp`,
     imageAlt: 'ScreenHawk website: Ask about what is on your screen',
-    imageClass: 'origin-[92%_42%] scale-[1.7] object-[92%_42%]',
-    solidCaption: true,
+    imageClass: 'origin-[100%_38%] scale-[1.9] object-[100%_38%]',
   },
   {
     href: '#podcast',
@@ -76,7 +84,7 @@ const items: ProofItem[] = [
     detail: 'A podcast with Dre and Brylan.',
     image: episodes.coverArt.src,
     imageAlt: episodes.coverArt.alt,
-    imageClass: 'object-[center_28%]',
+    imageClass: 'object-center',
   },
 ];
 
@@ -107,13 +115,16 @@ const ProofSequence = () => {
               ) : (
                 <p className="text-[clamp(2.4rem,8vw,3.5rem)] font-semibold leading-none tracking-tight">{item.mark}</p>
               )}
-              {item.image && !item.solidCaption ? (
+              {item.image ? (
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.94)_0%,rgba(0,0,0,0.82)_26%,rgba(0,0,0,0.2)_48%,rgba(0,0,0,0)_70%)]"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.92)_0%,rgba(0,0,0,0.72)_34%,rgba(0,0,0,0.18)_58%,rgba(0,0,0,0)_78%)]"
                 />
               ) : null}
-              <div className={item.image ? `absolute inset-x-0 bottom-0 p-5 sm:p-6 ${item.solidCaption ? 'bg-neutral-950' : ''}` : 'mt-6'}>
+              <div className={item.image ? 'absolute inset-x-0 bottom-0 p-5 sm:p-6' : 'mt-6'}>
+                {item.image && item.mark ? (
+                  <p className="mb-2 text-[clamp(1.6rem,4vw,2.25rem)] font-semibold leading-none tracking-tight">{item.mark}</p>
+                ) : null}
                 <h3 className="text-2xl font-semibold leading-none tracking-tight sm:text-3xl">{item.title}</h3>
                 <p className="mt-2 max-w-xl text-sm leading-5 text-white/85 sm:text-base">{item.detail}</p>
               </div>
