@@ -2,6 +2,10 @@
 
 This history records visitor-facing changes from merged pull requests. Dates use Eastern time. Earlier entries describe what changed at the time, including features that have since been removed.
 
+## 2026-12-08
+
+- Added a search description and a canonical link to the SAFE privacy and support pages and the text message signup, privacy, and terms pages. Each description reuses a sentence already on that page.
+
 ## 2026-12-07
 
 - Put real pictures on the highlight cards: the AutoFighterPro demo, the install chart, the Safe logo photo, the ScreenHawk screenshot, and the podcast cover.
