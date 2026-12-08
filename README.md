@@ -44,6 +44,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-08 fix(site): show the site's own 404 page for unknown paths
 - 2026-12-08 perf(portfolio): skip the forced layout from the empty Ask Rodney chat
 - 2026-12-08 fix(site): redirect www.rodneygainous.com to the apex domain
 - 2026-12-08 fix(seo): add descriptions and canonical links to the static subpages
