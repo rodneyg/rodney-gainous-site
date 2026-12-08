@@ -6,6 +6,8 @@ import fallbackPodcastClips from '@/data/beat-the-odds-shorts.json';
 import episodes from '@/data/beat-the-odds-episodes.json';
 import { useLiveShorts } from '@/hooks/use-live-shorts';
 
+const coverArtSrc = `${import.meta.env.BASE_URL}${episodes.coverArt.src}`;
+
 const podcastLinks = [
   {
     label: 'Apple Podcasts',
@@ -66,7 +68,7 @@ const PodcastSection = ({ isActive }: { isActive: boolean }) => {
         >
           <div className="surface-card w-24 shrink-0 overflow-hidden rounded-xl sm:w-36 md:w-44">
             <img
-              src={episodes.coverArt.src}
+              src={coverArtSrc}
               alt={episodes.coverArt.alt}
               className="media-outline aspect-square w-full object-cover"
             />
