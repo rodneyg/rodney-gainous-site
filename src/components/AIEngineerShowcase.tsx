@@ -4,6 +4,7 @@ import { Send } from 'lucide-react';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { matchQA as matchCuratedAnswer } from './askRodneyMatcher.js';
 import { fetchMcpAnswer } from './askRodneyRemote.js';
+import { pinChatToBottom } from './askRodneyScroll.js';
 
 const avatarSrc = `${import.meta.env.BASE_URL}rodney-avatar-64.jpg`;
 
@@ -156,15 +157,10 @@ const AIEngineerShowcase = () => {
     return clearTimers;
   }, [isInView]);
 
-  // Scroll the chat container to bottom (never scrolls the page viewport)
-  const scrollToBottom = () => {
-    const el = scrollContainerRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
-  };
-
-  // Auto-scroll within the chat box whenever content changes
+  // Auto-scroll within the chat box whenever content changes (never scrolls the page viewport).
+  // Skipped while the chat is empty so the first render does not force a layout.
   useEffect(() => {
-    scrollToBottom();
+    pinChatToBottom(scrollContainerRef.current, { messages, streamedText, followUps, showCategories });
   }, [messages, streamedText, followUps, showCategories]);
 
   const sendQuestion = (text: string) => {
