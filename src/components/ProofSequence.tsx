@@ -29,7 +29,7 @@ const items: ProofItem[] = [
     title: 'AutoFighterPro',
     mark: 'Roughly $500K',
     detail: 'Built at 13. Roughly $500K in revenue from automating RuneScape.',
-    image: 'https://i.ytimg.com/vi/QLvFNIMU-_k/hqdefault.jpg',
+    image: `${base}project-visuals/autofighterpro-1.webp`,
     imageAlt: 'AutoFighterPro running in a 2010 demo',
     imageClass: 'object-center',
   },
