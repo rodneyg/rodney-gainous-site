@@ -82,7 +82,7 @@ const items: ProofItem[] = [
     href: '#podcast',
     title: 'Beat the Odds',
     detail: 'A podcast with Dre and Brylan.',
-    image: episodes.coverArt.src,
+    image: `${base}${episodes.coverArt.src}`,
     imageAlt: episodes.coverArt.alt,
     imageClass: 'object-center',
   },
