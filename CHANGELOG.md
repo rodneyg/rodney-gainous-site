@@ -4,6 +4,7 @@ This history records visitor-facing changes from merged pull requests. Dates use
 
 ## 2026-12-08
 
+- Sent visitors who open `www.rodneygainous.com` to the same page on `rodneygainous.com` with a permanent redirect, so the site no longer serves a second full copy on the www address.
 - Added a search description and a canonical link to the SAFE privacy and support pages and the text message signup, privacy, and terms pages. Each description reuses a sentence already on that page.
 
 ## 2026-12-07
