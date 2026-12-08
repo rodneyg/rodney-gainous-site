@@ -92,7 +92,12 @@ const Index = () => {
     deck.addEventListener('load', onMediaLoad, true);
     deck.addEventListener('pointerdown', onPointer);
     deck.addEventListener('touchstart', onPointer, { passive: true });
-    const resizeObserver = new ResizeObserver(() => settle());
+    // ResizeObserver runs after layout and fires once on observe(), so the first slide read
+    // happens there instead of forcing a synchronous layout while the page is still loading.
+    const resizeObserver = new ResizeObserver(() => {
+      updateSlide();
+      settle();
+    });
     resizeObserver.observe(deck);
 
     let lastWheelTime = -Infinity;
@@ -144,7 +149,6 @@ const Index = () => {
       const index = slideIndex(deck);
       if (Math.abs(deck.scrollLeft - index * deck.clientWidth) < 1) setActiveSlide(index);
     };
-    updateSlide();
     deck.addEventListener('scroll', updateSlide, { passive: true });
     deck.addEventListener('wheel', handleWheel, { passive: false });
     window.addEventListener('keydown', handleKey, true);
