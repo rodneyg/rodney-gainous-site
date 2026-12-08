@@ -44,6 +44,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-08 perf(images): self-host the AutoFighterPro highlight picture
 - 2026-12-07 feat(portfolio): put real pictures on the highlight cards
 - 2026-12-07 feat(portfolio): add a highlight sequence under the portrait
 - 2026-12-07 perf(images): shrink the hero portrait webp
