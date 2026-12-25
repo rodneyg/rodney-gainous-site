@@ -2,6 +2,11 @@
 
 This history records visitor-facing changes from merged pull requests. Dates use Eastern time. Earlier entries describe what changed at the time, including features that have since been removed.
 
+## 2026-12-25
+
+- Made the Selected Projects cards lead with a large picture of each project, with the name, one short caption, and a link. The description, tech list, and other links now appear on hover, keyboard focus, or the Details button.
+- Removed SafeDose, Phantom Audio Lab, and Nearby Awareness from Selected Projects, leaving seven projects.
+
 ## 2026-12-08
 
 - Showed the site's own "Page not found" page, with a link back home, when a visitor opens an address that does not exist, instead of the host's plain text error.

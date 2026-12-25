@@ -471,11 +471,17 @@ test('the AutoFighterPro card links to four verified demo videos and the repo', 
     await heading.scrollIntoViewIfNeeded();
     const card = heading.locator('xpath=ancestor::div[contains(@class,"enhanced-card")][1]');
 
+    // The card leads with the V4 Dagganoth video; the other clips sit in the details layer.
+    const lead = card.locator('.project-media > a');
+    assert.equal(await lead.getAttribute('href'), 'https://www.youtube.com/watch?v=QLvFNIMU-_k');
+    assert.equal(await card.getByRole('link', { name: 'Watch on YouTube', exact: true }).getAttribute('href'), 'https://www.youtube.com/watch?v=QLvFNIMU-_k');
+    await card.locator('.project-expand').click();
+    await page.waitForTimeout(300);
+
     const videos = [
-      ['AutoFighterPro V4 Dagganoth Killing (2010)', 'https://www.youtube.com/watch?v=QLvFNIMU-_k'],
-      ['RsBots.net promo (2010)', 'https://www.youtube.com/watch?v=4Rs5LXbJPMg'],
-      ['AutoFighterPro, AutoHunterPro and AutoFisherPro running (2010)', 'https://www.youtube.com/watch?v=I4TMz2Kw1x4'],
-      ['75k exp per hour guide (2011)', 'https://www.youtube.com/watch?v=3xbhfX58D7A'],
+      ['RsBots promo', 'https://www.youtube.com/watch?v=4Rs5LXbJPMg'],
+      ['Three bots running', 'https://www.youtube.com/watch?v=I4TMz2Kw1x4'],
+      ['75k exp / hour', 'https://www.youtube.com/watch?v=3xbhfX58D7A'],
     ];
     for (const [name, href] of videos) {
       assert.equal(await card.getByRole('link', { name }).getAttribute('href'), href);
@@ -563,39 +569,63 @@ test('fresh section links land on the section after images load', async () => {
   }
 });
 
-test('every built project card shows product visuals that link to the product', async () => {
-  await onPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' }, async (page) => {
-    await page.goto(`${url}/#projects`);
+test('project cards lead with media and keep details behind hover, focus, or Details', async () => {
+  const shown = ['Vouch', 'ScreenHawk', 'SeenClearly', 'Reddit Post Time Analyzer', 'AutoFighterPro', 'Did TikTok Get Banned?', 'TempleToss'];
+  await onPage({ viewport: { width: 1280, height: 900 } }, async (page) => {
+    await page.goto(url + '/#projects');
     await expectSlide(page, 2);
-    const projects = page.getByRole('region', { name: 'Projects', exact: true });
-    const expected = {
-      ScreenHawk: 2,
-      SafeDose: 2,
-      SeenClearly: 2,
-      'Reddit Post Time Analyzer': 2,
-      Vouch: 2,
-      'Phantom Audio Lab': 1,
-      'Did TikTok Get Banned?': 2,
-      TempleToss: 2,
-    };
-    for (const [name, count] of Object.entries(expected)) {
-      const heading = projects.getByRole('heading', { name, exact: true });
-      await heading.scrollIntoViewIfNeeded();
-      const card = heading.locator('xpath=ancestor::div[contains(@class,"enhanced-card")][1]');
-      const images = card.locator('img[src*="project-visuals/"]');
-      assert.equal(await images.count(), count, `${name} visual count`);
-      for (let i = 0; i < count; i += 1) {
-        const image = images.nth(i);
-        await image.scrollIntoViewIfNeeded();
-        await page.waitForFunction((el) => el.complete && el.naturalWidth > 0, await image.elementHandle());
-        assert.ok((await image.getAttribute('alt'))?.length > 10, `${name} visual ${i} has alt text`);
-        const href = await image.locator('xpath=ancestor::a[1]').getAttribute('href');
-        assert.match(href, /^https:\/\//);
-      }
+    const projects = page.locator('#projects');
+    const titles = await projects.locator('.project-media-card h3').allTextContents();
+    assert.deepEqual(titles, shown);
+    const text = await projects.textContent();
+    for (const removed of ['SafeDose', 'Phantom Audio Lab', 'Nearby Awareness']) {
+      assert.ok(!text.includes(removed), removed + ' is not shown in Projects');
     }
-    const concept = projects.getByRole('heading', { name: 'Nearby Awareness', exact: true });
-    const conceptCard = concept.locator('xpath=ancestor::div[contains(@class,"enhanced-card")][1]');
-    assert.equal(await conceptCard.locator('img[src*="project-visuals/"]').count(), 0);
+    for (const name of shown) {
+      const card = projects.locator('[data-project-card="' + name + '"]');
+      const media = card.locator('.project-media img');
+      assert.equal(await media.count(), 1, name + ' leads with one media element');
+      await media.scrollIntoViewIfNeeded();
+      if ((await media.getAttribute('src')).startsWith('/')) {
+        await page.waitForFunction((el) => el.complete && el.naturalWidth > 0, await media.elementHandle());
+      }
+      assert.ok((await media.getAttribute('alt')).length > 10, name + ' media has alt text');
+      assert.ok(await media.isVisible(), name + ' media is visible');
+      assert.ok(await card.locator('h3').isVisible(), name + ' shows its name');
+      assert.equal(await card.locator('.project-caption').count(), 1, name + ' has one caption');
+      assert.ok(await card.locator('.project-caption').isVisible(), name + ' caption is visible');
+      const links = card.locator('a[href^="https://"]');
+      assert.ok((await links.count()) >= 1, name + ' has a link');
+      assert.equal(await card.locator('.project-media-description').isVisible(), false, name + ' hides its description by default');
+    }
+    const vouch = projects.locator('[data-project-card="Vouch"]');
+    await vouch.hover();
+    await page.waitForTimeout(300);
+    assert.equal(await vouch.locator('.project-media-description').isVisible(), true, 'hover shows the description on desktop');
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(300);
+    assert.equal(await vouch.locator('.project-media-description').isVisible(), false, 'description hides again after hover');
+    await vouch.getByRole('button', { name: 'Details' }).focus();
+    await page.waitForTimeout(300);
+    assert.equal(await vouch.locator('.project-media-description').isVisible(), true, 'keyboard focus shows the description on desktop');
+    const hawk = projects.locator('[data-project-card="ScreenHawk"]');
+    assert.equal(await hawk.getByRole('link', { name: 'Install from source', exact: true }).getAttribute('href'), 'https://github.com/rodneyg/ScreenHawk');
+  });
+
+  await onPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, async (page) => {
+    await page.goto(url + '/#projects');
+    await expectSlide(page, 2);
+    const vouch = page.locator('#projects [data-project-card="Vouch"]');
+    await vouch.scrollIntoViewIfNeeded();
+    const toggle = vouch.locator('.project-expand');
+    assert.ok(await toggle.isVisible(), 'touch screens show a Details button');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    assert.equal(await vouch.locator('.project-media-description').isVisible(), false, 'description is hidden on mobile by default');
+    await toggle.tap();
+    await page.waitForTimeout(300);
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    assert.equal(await vouch.locator('.project-media-description').isVisible(), true, 'Details shows the description on mobile');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390, 'no horizontal overflow at 390 px');
   });
 });
 
