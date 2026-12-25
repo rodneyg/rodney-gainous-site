@@ -1,6 +1,6 @@
 # Personal Portfolio Website
 
-The source for [rodneygainous.com](https://rodneygainous.com), Rodney Gainous Jr.'s portfolio of AI products, research, work history, writing, and media. The homepage includes three AI Prototype Lab demos and an Ask Rodney slide that answers questions using curated responses. Direct links open a section on a fresh visit, for example [/#podcast](https://rodneygainous.com/#podcast). The Projects search field has the accessible name “Search projects” for screen readers.
+The source for [rodneygainous.com](https://rodneygainous.com), Rodney Gainous Jr.'s portfolio of AI products, research, work history, writing, and media. The homepage includes three AI Prototype Lab demos and an Ask Rodney slide that answers questions using curated responses. The Selected Projects cards lead with a large picture of each project, and the description and other links appear on hover, keyboard focus, or the Details button. Direct links open a section on a fresh visit, for example [/#podcast](https://rodneygainous.com/#podcast). The Projects search field has the accessible name “Search projects” for screen readers.
 
 ## Getting started
 
@@ -44,6 +44,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-25 feat(projects): lead Selected Projects cards with media
 - 2026-12-08 fix(site): show the site's own 404 page for unknown paths
 - 2026-12-08 perf(portfolio): skip the forced layout from the empty Ask Rodney chat
 - 2026-12-08 fix(site): redirect www.rodneygainous.com to the apex domain
