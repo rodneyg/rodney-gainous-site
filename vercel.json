@@ -6,6 +6,11 @@
       "has": [{ "type": "host", "value": "www.rodneygainous.com" }],
       "destination": "https://rodneygainous.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/resume.pdf",
+      "destination": "/#experience",
+      "permanent": true
     }
   ]
 }
